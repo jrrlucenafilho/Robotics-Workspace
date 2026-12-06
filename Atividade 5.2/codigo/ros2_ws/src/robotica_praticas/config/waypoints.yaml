@@ -1,0 +1,19 @@
+# Missao da Atividade 3 (Exercicio 1.2).
+# Coordenadas no frame odom. theta em radianos.
+waypoints:
+  - name: "P1 - frente"
+    x: 1.2
+    y: 0.0
+    theta: 0.0
+  - name: "P2 - canto superior"
+    x: 1.2
+    y: 1.2
+    theta: 1.5708
+  - name: "P3 - lateral"
+    x: 0.0
+    y: 1.8
+    theta: 3.1416
+  - name: "P4 - origem"
+    x: 0.0
+    y: 0.0
+    theta: 0.0

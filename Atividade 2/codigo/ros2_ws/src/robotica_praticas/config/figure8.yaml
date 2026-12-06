@@ -1,0 +1,25 @@
+# Trajetoria em 8: x(t) = A*sin(omega*t), y(t) = B*sin(2*omega*t)
+# (mesma parametrizacao dos slides; A=1, B=2, omega=0.5).
+trajectory:
+  A: 1.0
+  B: 2.0
+  omega: 0.5
+  periods: 2.0
+
+control:
+  # open_loop | feedback | feedforward
+  mode: feedforward
+  Kff: 1.0
+  Kx: 1.5
+  Ky: 2.5
+  Ktheta: 2.0
+  max_v: 2.2
+  max_w: 5.0
+  align_before_start: true
+  align_tolerance: 0.05
+  settle_time: 1.0
+
+pose_topic: /groundtruth/odom
+publish_rate: 50.0
+start_delay: 2.0
+stop_at_end: true

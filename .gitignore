@@ -1,0 +1,21 @@
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+**/codigo/ros2_ws/build/
+**/codigo/ros2_ws/install/
+**/codigo/ros2_ws/log/
+Atividade */build/
+Atividade */install/
+Atividade */log/
+__pycache__/
+*.pyc
+*.pyo
+*.webm
+*.mp4
+.vscode/
+
+# Roteiros de gravação (mantidos apenas localmente)
+roteiro.md
+
+# Fork externo com repositório próprio
+warehouse_task_challenge/

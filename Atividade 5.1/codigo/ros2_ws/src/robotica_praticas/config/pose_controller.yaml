@@ -1,0 +1,27 @@
+pose_controller:
+  ros__parameters:
+    use_sim_time: true
+    control_mode: continuous          # continuous | three_step
+    pose_topic: /groundtruth/odom
+    goal_topic: /goal_pose
+    cmd_vel_topic: /cmd_vel
+    control_rate: 20.0
+
+    position_tolerance: 0.08
+    angle_tolerance: 0.06
+    max_linear_velocity: 0.55
+    max_angular_velocity: 1.8
+    min_linear_velocity: 0.03
+    max_distance_gain: 1.0
+
+    kp_distance: 1.2
+    ki_distance: 0.0
+    kd_distance: 0.0
+
+    kp_bearing: 1.6
+    ki_bearing: 0.0
+    kd_bearing: 0.02
+
+    kp_orientation: 1.8
+    ki_orientation: 0.0
+    kd_orientation: 0.03

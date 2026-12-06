@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<!-- Modelo SDF da pratica 01. Na pratica 02 este modelo foi convertido
+     para URDF (urdf/robot.urdf.xacro) e passou a usar ros2_control. -->
+<sdf version="1.6">
+  <model name="robot_base">
+    <pose>0 0 0.10 0 0 0</pose>
+    <static>false</static>
+
+    <link name="base_link">
+      <inertial>
+        <mass>6.0</mass>
+        <inertia>
+          <ixx>0.05</ixx><iyy>0.0698</iyy><izz>0.1098</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><box><size>0.36 0.30 0.10</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.36 0.30 0.10</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material>
+      </visual>
+    </link>
+
+    <link name="left_wheel">
+      <pose>0 0.17 -0.04 1.5707 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia><ixx>0.0005</ixx><iyy>0.0009</iyy><izz>0.0005</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.06</radius><length>0.035</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.06</radius><length>0.035</length></cylinder></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Black</name></script></material>
+      </visual>
+    </link>
+
+    <link name="right_wheel">
+      <pose>0 -0.17 -0.04 1.5707 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia><ixx>0.0005</ixx><iyy>0.0009</iyy><izz>0.0005</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.06</radius><length>0.035</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.06</radius><length>0.035</length></cylinder></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Black</name></script></material>
+      </visual>
+    </link>
+
+    <link name="caster">
+      <pose>-0.14 0 -0.075 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia><ixx>1e-5</ixx><iyy>1e-5</iyy><izz>1e-5</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><sphere><radius>0.025</radius></sphere></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Black</name></script></material>
+      </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis><xyz>0 1 0</xyz></axis>
+      <limit><lower>-1e16</lower><upper>1e16</upper><effort>10</effort><velocity>20</velocity></limit>
+    </joint>
+
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis><xyz>0 1 0</xyz></axis>
+      <limit><lower>-1e16</lower><upper>1e16</upper><effort>10</effort><velocity>20</velocity></limit>
+    </joint>
+
+    <joint name="caster_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>caster</child>
+    </joint>
+
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <namespace>/</namespace>
+      </ros>
+      <update_rate>50</update_rate>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.34</wheel_separation>
+      <wheel_diameter>0.12</wheel_diameter>
+      <max_wheel_torque>10</max_wheel_torque>
+      <max_wheel_acceleration>5.0</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+    </plugin>
+  </model>
+</sdf>

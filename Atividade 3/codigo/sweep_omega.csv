@@ -1,0 +1,4 @@
+omega,rmse_pos,rmse_theta,status
+0.3,,,ok
+0.40,0.0863,0.1131,ok
+0.50,0.1180,0.1634,ok
